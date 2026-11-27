@@ -1,0 +1,103 @@
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  30%|██▉       | 10807/36381 [00:00<00:00, 107993.12it/s]Loading line from dict:  59%|█████▉    | 21607/36381 [00:00<00:00, 76045.44it/s] Loading line from dict:  82%|████████▏ | 29760/36381 [00:00<00:00, 70988.99it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 69888.32it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 1.3971e+00              Matching: model call n. 2 penalty = 1.3971e+00              Matching: model call n. 3 penalty = 1.3974e+00              Matching: model call n. 4 penalty = 1.3972e+00              Matching: model call n. 5 penalty = 1.3958e+00              Matching: model call n. 6 penalty = 1.3956e+00              Matching: model call n. 7 penalty = 1.3971e+00              Matching: model call n. 8 penalty = 1.5906e-03              Matching: model call n. 9 penalty = 1.5906e-03              Matching: model call n. 10 penalty = 1.5146e-03              Matching: model call n. 11 penalty = 1.5760e-03              Matching: model call n. 12 penalty = 3.5957e-03              Matching: model call n. 13 penalty = 2.3782e-03              Matching: model call n. 14 penalty = 1.5906e-03              Matching: model call n. 15 penalty = 1.9936e-07              20260526: 216 quads, 108 powered sextupoles, 93 H / 91 V BPMs, optics {'qx': 20.13, 'qy': 20.21, 'xix': 0.45, 'xiy': 0.4}
+q1
+Matching: model call n. 1 penalty = 8.6278e-02              Matching: model call n. 2 penalty = 8.6278e-02              Matching: model call n. 3 penalty = 8.6598e-02              Matching: model call n. 4 penalty = 8.6340e-02              Matching: model call n. 5 penalty = 8.5809e-02              Matching: model call n. 6 penalty = 8.4403e-02              Matching: model call n. 7 penalty = 8.6278e-02              Matching: model call n. 8 penalty = 8.8441e-05                 it 0: residual rms H 0.618  V 0.367 mm, delta 2.79e-04
+Matching: model call n. 1 penalty = 2.3649e-03              Matching: model call n. 2 penalty = 2.3649e-03              Matching: model call n. 3 penalty = 2.6402e-03              Matching: model call n. 4 penalty = 2.3340e-03              Matching: model call n. 5 penalty = 2.5830e-03              Matching: model call n. 6 penalty = 1.2633e-03              Matching: model call n. 7 penalty = 2.3649e-03              Matching: model call n. 8 penalty = 1.6655e-06                 it 1: residual rms H 0.614  V 0.366 mm, delta 2.80e-04
+q1_s3
+Matching: model call n. 1 penalty = 9.2728e-02              Matching: model call n. 2 penalty = 9.2728e-02              Matching: model call n. 3 penalty = 9.3064e-02              Matching: model call n. 4 penalty = 9.2808e-02              Matching: model call n. 5 penalty = 9.2145e-02              Matching: model call n. 6 penalty = 9.0904e-02              Matching: model call n. 7 penalty = 9.2728e-02              Matching: model call n. 8 penalty = 7.9279e-05                 it 0: residual rms H 0.618  V 0.366 mm, delta 2.79e-04
+Matching: model call n. 1 penalty = 2.1571e-03              Matching: model call n. 2 penalty = 2.1571e-03              Matching: model call n. 3 penalty = 2.4301e-03              Matching: model call n. 4 penalty = 2.1205e-03              Matching: model call n. 5 penalty = 2.4610e-03              Matching: model call n. 6 penalty = 1.2065e-03              Matching: model call n. 7 penalty = 2.1571e-03              Matching: model call n. 8 penalty = 5.6727e-07                 it 1: residual rms H 0.614  V 0.366 mm, delta 2.80e-04
+q1_s4
+Matching: model call n. 1 penalty = 8.8489e-02              Matching: model call n. 2 penalty = 8.8489e-02              Matching: model call n. 3 penalty = 8.8818e-02              Matching: model call n. 4 penalty = 8.8558e-02              Matching: model call n. 5 penalty = 8.7989e-02              Matching: model call n. 6 penalty = 8.6638e-02              Matching: model call n. 7 penalty = 8.8489e-02              Matching: model call n. 8 penalty = 6.9973e-05                 it 0: residual rms H 0.619  V 0.368 mm, delta 2.79e-04
+Matching: model call n. 1 penalty = 2.6433e-03              Matching: model call n. 2 penalty = 2.6433e-03              Matching: model call n. 3 penalty = 2.9214e-03              Matching: model call n. 4 penalty = 2.6166e-03              Matching: model call n. 5 penalty = 2.6964e-03              Matching: model call n. 6 penalty = 1.4627e-03              Matching: model call n. 7 penalty = 2.6433e-03              Matching: model call n. 8 penalty = 3.1638e-06                 it 1: residual rms H 0.614  V 0.366 mm, delta 2.80e-04
+Matching: model call n. 1 penalty = 5.7424e-05              Matching: model call n. 2 penalty = 5.7424e-05              Matching: model call n. 3 penalty = 3.6354e-04              Matching: model call n. 4 penalty = 3.0391e-04              Matching: model call n. 5 penalty = 2.0444e-03              Matching: model call n. 6 penalty = 2.0469e-03              Matching: model call n. 7 penalty = 5.7424e-05              Matching: model call n. 8 penalty = 8.5332e-07                 it 2: residual rms H 0.614  V 0.366 mm, delta 2.80e-04
+q1_s5
+Matching: model call n. 1 penalty = 7.3926e-02              Matching: model call n. 2 penalty = 7.3926e-02              Matching: model call n. 3 penalty = 7.4243e-02              Matching: model call n. 4 penalty = 7.3983e-02              Matching: model call n. 5 penalty = 7.3493e-02              Matching: model call n. 6 penalty = 7.2042e-02              Matching: model call n. 7 penalty = 7.3926e-02              Matching: model call n. 8 penalty = 5.7776e-05                 it 0: residual rms H 0.617  V 0.366 mm, delta 2.79e-04
+Matching: model call n. 1 penalty = 2.3662e-03              Matching: model call n. 2 penalty = 2.3662e-03              Matching: model call n. 3 penalty = 2.6415e-03              Matching: model call n. 4 penalty = 2.3337e-03              Matching: model call n. 5 penalty = 2.5499e-03              Matching: model call n. 6 penalty = 1.3066e-03              Matching: model call n. 7 penalty = 2.3662e-03              Matching: model call n. 8 penalty = 1.3675e-06                 it 1: residual rms H 0.614  V 0.366 mm, delta 2.80e-04
+                      0         1         2         3
+date           20260526  20260526  20260526  20260526
+shift_config         q1     q1_s3     q1_s4     q1_s5
+quad_seed             1         1         1         1
+sext_seed           NaN       3.0       4.0       5.0
+delta            0.0003    0.0003    0.0003    0.0003
+res_rms_x_mm     0.6138    0.6138    0.6137    0.6138
+res_rms_y_mm     0.3661     0.366    0.3661    0.3661
+res_max_x_mm     2.3864     2.387    2.3885    2.3869
+res_max_y_mm     0.9979    0.9974    0.9975    0.9985
+quad_rms_x_um   153.113  153.1141  153.0961  153.1067
+quad_rms_y_um  234.5172  234.5086  234.5328   234.544
+quad_max_x_um  563.8074  563.6807  563.8675  563.7583
+quad_max_y_um  831.2469  831.2526  831.7219  831.4483
+qx                20.13     20.13     20.13     20.13
+qy                20.21     20.21     20.21     20.21
+dqx              9.0585    9.0585    9.0585    9.0585
+dqy               8.084     8.084     8.084     8.084
+c_minus          0.0073     0.006    0.0077    0.0072
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10477/36381 [00:00<00:00, 104702.95it/s]Loading line from dict:  58%|█████▊    | 20948/36381 [00:00<00:00, 70998.10it/s] Loading line from dict:  79%|███████▉  | 28668/36381 [00:00<00:00, 65922.09it/s]Loading line from dict:  98%|█████████▊| 35562/36381 [00:00<00:00, 59356.88it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 64742.04it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 4.9806e+00              Matching: model call n. 2 penalty = 4.9806e+00              Matching: model call n. 3 penalty = 4.9809e+00              Matching: model call n. 4 penalty = 4.9806e+00              Matching: model call n. 5 penalty = 4.9794e+00              Matching: model call n. 6 penalty = 4.9789e+00              Matching: model call n. 7 penalty = 4.9806e+00              Matching: model call n. 8 penalty = 1.4483e-03              20260819: 216 quads, 108 powered sextupoles, 93 H / 91 V BPMs, optics {'qx': 20.13, 'qy': 20.18, 'xix': 0.55, 'xiy': 0.55}
+q1
+Matching: model call n. 1 penalty = 1.2431e-01              Matching: model call n. 2 penalty = 1.2431e-01              Matching: model call n. 3 penalty = 1.2464e-01              Matching: model call n. 4 penalty = 1.2436e-01              Matching: model call n. 5 penalty = 1.2371e-01              Matching: model call n. 6 penalty = 1.2247e-01              Matching: model call n. 7 penalty = 1.2431e-01              Matching: model call n. 8 penalty = 8.2934e-05                 it 0: residual rms H 0.582  V 0.418 mm, delta 2.88e-04
+Matching: model call n. 1 penalty = 7.4079e-04              Matching: model call n. 2 penalty = 7.4079e-04              Matching: model call n. 3 penalty = 1.0092e-03              Matching: model call n. 4 penalty = 7.2020e-04              Matching: model call n. 5 penalty = 2.1866e-03              Matching: model call n. 6 penalty = 1.3929e-03              Matching: model call n. 7 penalty = 7.4079e-04              Matching: model call n. 8 penalty = 1.7097e-06                 it 1: residual rms H 0.581  V 0.417 mm, delta 2.88e-04
+q1_s3
+Matching: model call n. 1 penalty = 1.3070e-01              Matching: model call n. 2 penalty = 1.3070e-01              Matching: model call n. 3 penalty = 1.3104e-01              Matching: model call n. 4 penalty = 1.3076e-01              Matching: model call n. 5 penalty = 1.2997e-01              Matching: model call n. 6 penalty = 1.2890e-01              Matching: model call n. 7 penalty = 1.3070e-01              Matching: model call n. 8 penalty = 1.0147e-04                 it 0: residual rms H 0.582  V 0.418 mm, delta 2.88e-04
+Matching: model call n. 1 penalty = 6.3921e-04              Matching: model call n. 2 penalty = 6.3921e-04              Matching: model call n. 3 penalty = 9.1724e-04              Matching: model call n. 4 penalty = 6.1976e-04              Matching: model call n. 5 penalty = 2.1186e-03              Matching: model call n. 6 penalty = 1.4866e-03              Matching: model call n. 7 penalty = 6.3921e-04              Matching: model call n. 8 penalty = 3.8299e-07                 it 1: residual rms H 0.581  V 0.417 mm, delta 2.88e-04
+q1_s4
+Matching: model call n. 1 penalty = 1.2864e-01              Matching: model call n. 2 penalty = 1.2864e-01              Matching: model call n. 3 penalty = 1.2897e-01              Matching: model call n. 4 penalty = 1.2869e-01              Matching: model call n. 5 penalty = 1.2801e-01              Matching: model call n. 6 penalty = 1.2681e-01              Matching: model call n. 7 penalty = 1.2864e-01              Matching: model call n. 8 penalty = 1.1041e-04                 it 0: residual rms H 0.582  V 0.417 mm, delta 2.88e-04
+Matching: model call n. 1 penalty = 6.8750e-04              Matching: model call n. 2 penalty = 6.8750e-04              Matching: model call n. 3 penalty = 9.5415e-04              Matching: model call n. 4 penalty = 6.6422e-04              Matching: model call n. 5 penalty = 2.1722e-03              Matching: model call n. 6 penalty = 1.4428e-03              Matching: model call n. 7 penalty = 6.8750e-04              Matching: model call n. 8 penalty = 1.1388e-06                 it 1: residual rms H 0.581  V 0.417 mm, delta 2.88e-04
+q1_s5
+Matching: model call n. 1 penalty = 1.1169e-01              Matching: model call n. 2 penalty = 1.1169e-01              Matching: model call n. 3 penalty = 1.1201e-01              Matching: model call n. 4 penalty = 1.1173e-01              Matching: model call n. 5 penalty = 1.1108e-01              Matching: model call n. 6 penalty = 1.0984e-01              Matching: model call n. 7 penalty = 1.1169e-01              Matching: model call n. 8 penalty = 8.0624e-05                 it 0: residual rms H 0.582  V 0.418 mm, delta 2.88e-04
+Matching: model call n. 1 penalty = 7.8375e-04              Matching: model call n. 2 penalty = 7.8375e-04              Matching: model call n. 3 penalty = 1.0688e-03              Matching: model call n. 4 penalty = 7.7455e-04              Matching: model call n. 5 penalty = 2.1079e-03              Matching: model call n. 6 penalty = 1.3479e-03              Matching: model call n. 7 penalty = 7.8375e-04              Matching: model call n. 8 penalty = 4.6591e-07                 it 1: residual rms H 0.581  V 0.417 mm, delta 2.88e-04
+                      0         1         2         3
+date           20260819  20260819  20260819  20260819
+shift_config         q1     q1_s3     q1_s4     q1_s5
+quad_seed             1         1         1         1
+sext_seed           NaN       3.0       4.0       5.0
+delta            0.0003    0.0003    0.0003    0.0003
+res_rms_x_mm     0.5813    0.5813    0.5813    0.5813
+res_rms_y_mm     0.4167    0.4167    0.4168    0.4168
+res_max_x_mm     1.4098    1.4097    1.4087      1.41
+res_max_y_mm     1.2835    1.2837    1.2837    1.2835
+quad_rms_x_um  182.0354  182.0404  182.0288  182.0307
+quad_rms_y_um  205.4868  205.4786  205.4857  205.4948
+quad_max_x_um  626.8895  626.9662  626.8834  626.9263
+quad_max_y_um  669.0303  669.0027  669.0091  669.1171
+qx                20.13     20.13     20.13     20.13
+qy                20.18     20.18     20.18     20.18
+dqx             11.0715   11.0715   11.0715   11.0715
+dqy              11.099    11.099    11.099    11.099
+c_minus          0.0059    0.0045    0.0063    0.0058
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10460/36381 [00:00<00:00, 104554.98it/s]Loading line from dict:  57%|█████▋    | 20916/36381 [00:00<00:00, 70795.64it/s] Loading line from dict:  79%|███████▊  | 28618/36381 [00:00<00:00, 66144.21it/s]Loading line from dict:  98%|█████████▊| 35534/36381 [00:00<00:00, 59372.28it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 64789.87it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 5.8283e+00              Matching: model call n. 2 penalty = 5.8283e+00              Matching: model call n. 3 penalty = 5.8286e+00              Matching: model call n. 4 penalty = 5.8284e+00              Matching: model call n. 5 penalty = 5.8273e+00              Matching: model call n. 6 penalty = 5.8266e+00              Matching: model call n. 7 penalty = 5.8283e+00              Matching: model call n. 8 penalty = 1.5583e-03              20260824: 216 quads, 108 powered sextupoles, 93 H / 91 V BPMs, optics {'qx': 20.13, 'qy': 20.18, 'xix': 0.55, 'xiy': 0.6}
+q1
+Matching: model call n. 1 penalty = 1.6385e-02              Matching: model call n. 2 penalty = 1.6385e-02              Matching: model call n. 3 penalty = 1.6351e-02              Matching: model call n. 4 penalty = 1.6216e-02              Matching: model call n. 5 penalty = 1.6766e-02              Matching: model call n. 6 penalty = 1.5117e-02              Matching: model call n. 7 penalty = 1.6385e-02              Matching: model call n. 8 penalty = 1.8292e-05                 it 0: residual rms H 0.621  V 0.371 mm, delta -7.72e-06
+Matching: model call n. 1 penalty = 4.8420e-04              Matching: model call n. 2 penalty = 4.8420e-04              Matching: model call n. 3 penalty = 8.1526e-04              Matching: model call n. 4 penalty = 5.2073e-04              Matching: model call n. 5 penalty = 1.9854e-03              Matching: model call n. 6 penalty = 1.6049e-03              Matching: model call n. 7 penalty = 4.8420e-04              Matching: model call n. 8 penalty = 2.3076e-07                 it 1: residual rms H 0.620  V 0.370 mm, delta -7.49e-06
+q1_s3
+Matching: model call n. 1 penalty = 1.6861e-02              Matching: model call n. 2 penalty = 1.6861e-02              Matching: model call n. 3 penalty = 1.7069e-02              Matching: model call n. 4 penalty = 1.6840e-02              Matching: model call n. 5 penalty = 1.6257e-02              Matching: model call n. 6 penalty = 1.5123e-02              Matching: model call n. 7 penalty = 1.6861e-02              Matching: model call n. 8 penalty = 3.0842e-06                 it 0: residual rms H 0.621  V 0.371 mm, delta -7.72e-06
+Matching: model call n. 1 penalty = 4.2770e-04              Matching: model call n. 2 penalty = 4.2770e-04              Matching: model call n. 3 penalty = 7.5765e-04              Matching: model call n. 4 penalty = 4.6392e-04              Matching: model call n. 5 penalty = 2.0044e-03              Matching: model call n. 6 penalty = 1.6572e-03              Matching: model call n. 7 penalty = 4.2770e-04              Matching: model call n. 8 penalty = 7.4978e-07                 it 1: residual rms H 0.620  V 0.370 mm, delta -7.49e-06
+q1_s4
+Matching: model call n. 1 penalty = 1.6401e-02              Matching: model call n. 2 penalty = 1.6401e-02              Matching: model call n. 3 penalty = 1.6517e-02              Matching: model call n. 4 penalty = 1.6300e-02              Matching: model call n. 5 penalty = 1.6386e-02              Matching: model call n. 6 penalty = 1.4734e-02              Matching: model call n. 7 penalty = 1.6401e-02              Matching: model call n. 8 penalty = 1.4372e-05                 it 0: residual rms H 0.621  V 0.370 mm, delta -7.71e-06
+Matching: model call n. 1 penalty = 4.4965e-04              Matching: model call n. 2 penalty = 4.4965e-04              Matching: model call n. 3 penalty = 7.8826e-04              Matching: model call n. 4 penalty = 4.9390e-04              Matching: model call n. 5 penalty = 1.9580e-03              Matching: model call n. 6 penalty = 1.6419e-03              Matching: model call n. 7 penalty = 4.4965e-04              Matching: model call n. 8 penalty = 3.0810e-08                 it 1: residual rms H 0.620  V 0.370 mm, delta -7.49e-06
+q1_s5
+Matching: model call n. 1 penalty = 1.6579e-02              Matching: model call n. 2 penalty = 1.6579e-02              Matching: model call n. 3 penalty = 1.6240e-02              Matching: model call n. 4 penalty = 1.6329e-02              Matching: model call n. 5 penalty = 1.7456e-02              Matching: model call n. 6 penalty = 1.6898e-02              Matching: model call n. 7 penalty = 1.6579e-02              Matching: model call n. 8 penalty = 7.2693e-05                 it 0: residual rms H 0.621  V 0.371 mm, delta -7.72e-06
+Matching: model call n. 1 penalty = 5.8814e-04              Matching: model call n. 2 penalty = 5.8814e-04              Matching: model call n. 3 penalty = 9.1048e-04              Matching: model call n. 4 penalty = 6.1492e-04              Matching: model call n. 5 penalty = 2.0143e-03              Matching: model call n. 6 penalty = 1.5079e-03              Matching: model call n. 7 penalty = 5.8814e-04              Matching: model call n. 8 penalty = 1.9681e-07                 it 1: residual rms H 0.620  V 0.370 mm, delta -7.48e-06
+                      0         1         2         3
+date           20260824  20260824  20260824  20260824
+shift_config         q1     q1_s3     q1_s4     q1_s5
+quad_seed             1         1         1         1
+sext_seed           NaN       3.0       4.0       5.0
+delta              -0.0      -0.0      -0.0      -0.0
+res_rms_x_mm     0.6202    0.6202    0.6202    0.6202
+res_rms_y_mm       0.37      0.37    0.3701      0.37
+res_max_x_mm     1.9782    1.9781    1.9783    1.9785
+res_max_y_mm     0.9091    0.9087    0.9088    0.9095
+quad_rms_x_um  166.9997  167.0031   166.997  166.9949
+quad_rms_y_um  173.3582  173.3604  173.3594  173.3577
+quad_max_x_um  472.7226  472.6807  472.7121  472.6739
+quad_max_y_um  575.6093  575.6178  575.6084   575.603
+qx                20.13     20.13     20.13     20.13
+qy                20.18     20.18     20.18     20.18
+dqx             11.0715   11.0715   11.0715   11.0715
+dqy              12.108    12.108    12.108    12.108
+c_minus          0.0036    0.0022    0.0041    0.0035

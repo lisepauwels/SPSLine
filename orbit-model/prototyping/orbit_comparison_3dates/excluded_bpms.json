@@ -1,0 +1,16 @@
+{
+  "BPCE.21803.H": "3sigma 20260824",
+  "BPCE.61804.H": "3sigma 20260824",
+  "BPCN.22708.V": "3sigma 20260526, 3sigma 20260819, 3sigma 20260824",
+  "BPH.22008.H": "no data 20260526, no data 20260819, no data 20260824",
+  "BPH.41208.H": "3sigma 20260526",
+  "BPH.42208.H": "3sigma 20260824",
+  "BPH.43008.H": "3sigma 20260819",
+  "BPH.43208.H": "3sigma 20260526, 3sigma 20260819, 3sigma 20260824",
+  "BPH.62008.H": "faulty",
+  "BPH.63008.H": "faulty",
+  "BPH.63408.H": "3sigma 20260526, 3sigma 20260819, 3sigma 20260824",
+  "BPH.63608.H": "offset",
+  "BPV.23308.V": "3sigma 20260819, 3sigma 20260824",
+  "BPV.32508.V": "3sigma 20260819"
+}
