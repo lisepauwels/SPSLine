@@ -1,0 +1,78 @@
+{
+  "_description": "Non-linear field-error models for the SPS Q20 line (sps_with_aperture_inj_q20_beam_sagitta4.json). Each model gives one value per magnet family; the same value is put on every magnet of that family.",
+  "_convention": "Values are integrated multipole strengths knl[n-1] (MAD-X/xsuite convention): b3 -> knl[2], b4 -> knl[3], b5 -> knl[4], b6 -> knl[5]. Dipoles (RBend 'mba.*', 'mbb.*') get b3 and b5, quadrupoles (Quadrupole 'qf.*', 'qd.*') get b4 and b6. In the fitting notebooks these are the knobs b3_mba, b3_mbb, b4_qf, b4_qd, b5_mba, b5_mbb, b6_qf, b6_qd.",
+  "models": {
+    "hannes": {
+      "label": "Existing model",
+      "source": "existing SPS error model, as used in comparing_models.ipynb",
+      "mba": {
+        "b3": 0.00212,
+        "b5": -5.74
+      },
+      "mbb": {
+        "b3": -0.00319,
+        "b5": -5.1
+      },
+      "qf": {
+        "b4": 0.075,
+        "b6": -870.0
+      },
+      "qd": {
+        "b4": -0.203,
+        "b6": 2040.0
+      }
+    },
+    "md_20260526": {
+      "label": "Model 26 May 2026",
+      "source": "20260526_fitting.ipynb, fitted to nl_chroma_scan/smoothed_tune.json (Prototyping.ipynb)",
+      "fit_targets": {
+        "qx0": 20.13135467332206,
+        "qy0": 20.210025222263486,
+        "dqx": 7.074086190562521,
+        "dqy": 6.051203788489408
+      },
+      "mba": {
+        "b3": 8.92863062376558e-06,
+        "b5": -1.6271899631371554
+      },
+      "mbb": {
+        "b3": -2.606543641240525e-05,
+        "b5": -1.1800693058580867
+      },
+      "qf": {
+        "b4": 0.025520870077609926,
+        "b6": -114.8869977018476
+      },
+      "qd": {
+        "b4": -0.029783873625363777,
+        "b6": -749.9978975055122
+      }
+    },
+    "md_20260824": {
+      "label": "Model 24 Aug 2026",
+      "source": "20260824_fitting.ipynb, fitted to nl_chroma_scan/smoothed_tune2_v2.json (Prototyping2_v2.ipynb)",
+      "fit_targets": {
+        "qx0": 20.132393261711726,
+        "qy0": 20.182314953317935,
+        "dqx": 6.051550600551764,
+        "dqy": 4.669487196304859
+      },
+      "mba": {
+        "b3": 8.784487436001781e-06,
+        "b5": -1.5874562487316661
+      },
+      "mbb": {
+        "b3": -2.057699845253094e-05,
+        "b5": -0.062496408308426746
+      },
+      "qf": {
+        "b4": 0.015236590800660667,
+        "b6": -14.529086860484565
+      },
+      "qd": {
+        "b4": -0.05762097772635142,
+        "b6": -2831.1892564454206
+      }
+    }
+  }
+}

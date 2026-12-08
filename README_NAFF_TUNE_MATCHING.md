@@ -1,5 +1,10 @@
 # NAFF Tune Matching Notes
 
+> **Legacy (March 2026 data).** `sps-measurements/results_chroma/` has since been renamed to
+> `nl_chroma_scan/`, and that analysis now lives in `nl_chroma_scan/archive/`. The current
+> non-linear chromaticity fits are in `fit_errors/` (see `README.md`, section "Non-linear
+> chromaticity error models").
+
 This note documents the small helper scripts added in this repository to compare measured NAFF tune fits against the xsuite SPS line and to extract polynomial approximations for matching work.
 
 ## Context
