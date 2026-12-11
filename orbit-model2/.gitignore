@@ -1,0 +1,3 @@
+# Line JSONs (~6 MB each), all regenerable with the step scripts
+lines/
+sps_inj_q20_correctors.json
