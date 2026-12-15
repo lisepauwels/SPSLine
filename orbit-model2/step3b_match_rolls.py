@@ -1,6 +1,6 @@
 """
 Step 3b: quad roll sets (rot_s_rad of the main quads) that bring |C-| of a step 2 configuration to a target
-(default: the measured |C-| of the date in dates.py).
+(default: the measured |C-| of the case in cases.json).
 
 C- = C0 + lam * c_r: C0 from the shifts (orbit), c_r from a roll pattern r per unit rms. |C-|^2 is a
 parabola in lam, fixed by three twiss (lam = 0, 1, 2 x --probe-rms). Per pattern this gives the roll rms
@@ -11,10 +11,10 @@ needed to reach the target and the angle between c_r and C0.
      (seed [quad_seed, 999, k]); --exact: all at the target.
 Rolls are added on top of the rolls already in the line.
 
-    python step3b_match_rolls.py configs/step2_20260819_q1.json [--target --error]
+    python step3b_match_rolls.py configs/20260819_static_instability/step2_q1.json [--target --error]
 
-Output: configs/step3b_<date>_q<seed>_rolls.json  {qr<k>: {roll_seed, target, rms_urad, max_urad, angle_deg, rolls}}
-        configs/step3b_<date>_q<seed>_candidates.csv
+Output: configs/<case>/step3b_q<seed>_rolls.json  {qr<k>: {roll_seed, target, rms_urad, max_urad, angle_deg, rolls}}
+        configs/<case>/step3b_q<seed>_candidates.csv
 Install one with step3a_install_rolls.py.
 """
 import argparse
@@ -25,7 +25,6 @@ import pandas as pd
 from scipy.optimize import brentq
 
 import common as C
-from dates import settings
 
 
 def needed_rms(c0, c1, c2, probe, target):
@@ -42,9 +41,9 @@ def needed_rms(c0, c1, c2, probe, target):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("config", help="step 2 configuration (configs/step2_<date>_q<seed>.json)")
-    a.add_argument("--target", type=float, help="|C-| target (default: measured |C-| of the date in dates.py)")
-    a.add_argument("--error", type=float, help="|C-| error: band for the individual targets (default: dates.py)")
+    a.add_argument("config", help="step 2 configuration (configs/<case>/step2_q<seed>.json)")
+    a.add_argument("--target", type=float, help="|C-| target (default: measured |C-| of the case in cases.json)")
+    a.add_argument("--error", type=float, help="|C-| error: band for the individual targets (default: cases.json)")
     a.add_argument("--exact", action="store_true", help="every roll set exactly at --target")
     a.add_argument("--n-candidates", type=int, default=60)
     a.add_argument("--n-keep", type=int, default=3)
@@ -54,10 +53,10 @@ def main():
     args = a.parse_args()
 
     cfg = C.read_json(args.config)
-    meas = settings(cfg["date"])["cminus"]
+    meas = C.case(cfg["case"])["cminus"]
     if args.target is None:
         if meas is None:
-            raise SystemExit(f"no measured |C-| for {cfg['date']} in dates.py: give --target")
+            raise SystemExit(f"no measured |C-| for {cfg['case']} in cases.json: give --target")
         args.target = meas[0]
     if args.error is None:
         args.error = meas[1] if meas else 0.0
@@ -115,8 +114,9 @@ def main():
               f"rms {lam*1e6:.0f} urad, max {abs(rolls).max()*1e6:.0f} urad, angle {kr.angle_deg:.0f} deg", flush=True)
 
     stem = Path(args.config).stem.replace("step2_", "step3b_")
-    C.write_json(C.CONFIGS / f"{stem}_rolls.json", dict(from_config=args.config, settings=vars(args), **out))
-    cand.to_csv(C.CONFIGS / f"{stem}_candidates.csv", index=False)
+    out_dir = Path(args.config).parent
+    C.write_json(out_dir / f"{stem}_rolls.json", dict(from_config=args.config, settings=vars(args), **out))
+    cand.to_csv(out_dir / f"{stem}_candidates.csv", index=False)
 
 
 if __name__ == "__main__":

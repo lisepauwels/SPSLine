@@ -1,16 +1,18 @@
 """
-Step 2: quad shifts that reproduce the measured orbit of a date, on top of the step 1 line (correctors).
+Step 2: quad shifts that reproduce the measured orbit of a case, on top of its step 1 line (correctors).
 
 Random quad shifts (seed, --rms-quad) first, then the quad shifts are corrected so that the model orbit at
 the BPMs fits the measured one, together with the momentum offset delta (--no-delta to switch off).
 Linear step: Tikhonov least squares on the orbit response matrix (damping --reg % of the largest singular
-value), iterated with the full closed orbit; tune and chroma of the date (dates.py) re-matched (4d, at delta) every iteration.
+value), iterated with the full closed orbit; tune and chroma of the case (cases.json) re-matched (4d, at delta) every
+iteration.
 Shifts are added on top of the ones already in the line (doglegs).
 
-    python step2_match_orbit.py 20260819 [--quad-seed 1] [--rms-quad 100] [--qx --qy --xix --xiy]  (optics default: dates.py for that date)
+    python step2_match_orbit.py 20260819_static_instability [--quad-seed 1] [--rms-quad 100] [--orbit FILE]
+                                [--qx --qy --xix --xiy]   (orbit and optics default: cases.json)
 
-Output: configs/step2_<date>_q<seed>.json, lines/step2_<date>_q<seed>.json,
-        Figures/step2_<date>_q<seed>_orbit_and_shifts.png
+Output: configs/<case>/step2_q<seed>.json, lines/<case>/step2_q<seed>.json,
+        Figures/<case>/step2_q<seed>_orbit_and_shifts.png
 """
 import argparse
 
@@ -18,7 +20,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import common as C
-from dates import settings
 
 DSTEP = 1e-5  # unit of delta in the fit
 
@@ -88,35 +89,44 @@ def plot(line, quads, added_um, meas, delta, title, path):
     axes[-1].set_xlabel("s [m]")
     axes[-1].set_xlim(0, tw.s[-1])
     fig.tight_layout()
-    path.parent.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=120)
     plt.close(fig)
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("date", help="date of the measured orbit (measured_orbits/date_mean_orbits.csv)")
-    a.add_argument("--line", default="lines/step1_correctors.json")
+    a.add_argument("case", help="case of cases.json")
+    a.add_argument("--line", help="default: lines/<case>/step1.json")
+    a.add_argument("--orbit", help="measured orbit CSV (plane, channel_name, s_m, mean_mm); default: cases.json")
     a.add_argument("--quad-seed", type=int, default=1)
     a.add_argument("--rms-quad", type=float, default=100, help="random quad shift rms [um] before the fit")
     a.add_argument("--reg", type=float, default=1.0, help="regularisation, %% of the largest singular value")
     a.add_argument("--no-delta", action="store_true", help="do not fit the momentum offset")
     a.add_argument("--n-iter", type=int, default=8)
-    a.add_argument("--qx", type=float, help="default: dates.py")
-    a.add_argument("--qy", type=float, help="default: dates.py")
-    a.add_argument("--xix", type=float, help="default: dates.py")
-    a.add_argument("--xiy", type=float, help="default: dates.py")
+    a.add_argument("--qx", type=float, help="default: cases.json")
+    a.add_argument("--qy", type=float, help="default: cases.json")
+    a.add_argument("--xix", type=float, help="default: cases.json")
+    a.add_argument("--xiy", type=float, help="default: cases.json")
     args = a.parse_args()
-    optics = {k: (getattr(args, k) if getattr(args, k) is not None else settings(args.date)[k]) for k in ('qx', 'qy', 'xix', 'xiy')}
+    cs = C.case(args.case)
+    optics = {k: (getattr(args, k) if getattr(args, k) is not None else cs[k]) for k in ('qx', 'qy', 'xix', 'xiy')}
     fit_delta = not args.no_delta
-    name = f"step2_{args.date}_q{args.quad_seed}"
+    lines, configs, figs = C.outputs(args.case)
+    name = f"step2_q{args.quad_seed}"
+    line_in = args.line or str((lines / "step1.json").relative_to(C.HERE))
+    orbit = args.orbit or cs.get("orbit")
+    if orbit is None:
+        raise SystemExit(f"{args.case}: no orbit in cases.json; give --orbit FILE")
+    if not (C.HERE / line_in).exists():
+        raise SystemExit(f"no {line_in}: run step1_correctors.py {args.case} first")
 
-    line = C.load_line(C.HERE / args.line)
-    meas = C.load_measured_orbit(line, args.date)
+    line = C.load_line(C.HERE / line_in)
+    meas = C.load_measured_orbit(line, orbit)
     quads = C.main_quads(line)
     nq = len(quads)
     base = get_shifts(line, quads)
-    print(f"{args.date}: {nq} quads, {len(meas['H'])} H / {len(meas['V'])} V BPMs, optics {optics}", flush=True)
+    print(f"{args.case}: {nq} quads, {len(meas['H'])} H / {len(meas['V'])} V BPMs, optics {optics}", flush=True)
 
     C.match_optics(line, **optics)
     R = response(line, quads, base, meas, fit_delta)
@@ -151,10 +161,11 @@ def main():
     summary = {k: float(v) for k, v in summary.items()}
     print(summary)
 
-    line_path = C.LINES / f"{name}.json"
+    line_path = lines / f"{name}.json"
     line.to_json(line_path)
-    C.write_json(C.CONFIGS / f"{name}.json", dict(
-        date=args.date, line=str(line_path.relative_to(C.HERE)), from_line=args.line, quad_seed=args.quad_seed,
+    C.write_json(configs / f"{name}.json", dict(
+        case=args.case, line=str(line_path.relative_to(C.HERE)), from_line=line_in, orbit=str(orbit),
+        quad_seed=args.quad_seed,
         optics=optics, delta=delta,
         settings=dict(rms_quad_um=args.rms_quad, reg=args.reg, fit_delta=fit_delta),
         knobs={k: float(line.vv[k]) for k in C.KNOBS},
@@ -162,8 +173,8 @@ def main():
         added_shifts_um={n: list(map(float, v)) for n, v in zip(quads, added)},
         summary=summary))
     plot(line, quads, added, meas, delta,
-         f"{args.date}, quad seed {args.quad_seed}: residual rms {rms[0]:.2f} (x) / {rms[1]:.2f} (y) mm, "
-         + r"$\delta$" + f" = {delta:.1e}", C.FIGURES / f"{name}_orbit_and_shifts.png")
+         f"{cs.get('label', args.case)}, quad seed {args.quad_seed}: residual rms {rms[0]:.2f} (x) / {rms[1]:.2f} (y) mm, "
+         + r"$\delta$" + f" = {delta:.1e}", figs / f"{name}_orbit_and_shifts.png")
 
 
 if __name__ == "__main__":

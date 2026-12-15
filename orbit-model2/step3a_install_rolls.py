@@ -3,9 +3,10 @@ Step 3a: install a quad roll set on the line of a step 2 configuration.
 
 Rolls (rot_s_rad, rad) are added on top of the rolls already in the line.
 
-    python step3a_install_rolls.py configs/step2_20260819_q1.json configs/step3b_20260819_q1_rolls.json qr1
+    python step3a_install_rolls.py configs/<case>/step2_q1.json configs/20260819_static_instability/step3b_q1_rolls.json qr1
 
-Output: lines/step3a_<date>_q<seed>_<roll>.json
+Any roll file on any case (e.g. the baseline rolls on every other case).
+Output: lines/<case>/step3a_q<seed>_<roll>.json
 """
 import argparse
 from pathlib import Path
@@ -28,7 +29,7 @@ def main():
         line.element_dict[n].rot_s_rad += r
     print(f"|C-| after  {line.twiss4d(delta0=cfg['delta']).c_minus:.5f}  ({len(rolls)} quads rolled, {args.roll})")
 
-    path = C.LINES / f"{Path(args.config).stem.replace('step2_', 'step3a_')}_{args.roll}.json"
+    path = C.LINES / cfg["case"] / f"{Path(args.config).stem.replace('step2_', 'step3a_')}_{args.roll}.json"
     line.to_json(path)
     print(f"saved {path.relative_to(C.HERE)}")
 

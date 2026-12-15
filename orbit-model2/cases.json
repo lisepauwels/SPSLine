@@ -1,0 +1,70 @@
+{
+ "_doc": [
+  "One entry per case (machine state) of the orbit model. Paths are relative to bpms_data (the bpms repository).",
+  "orbit     : mean closed orbit, CSV with plane, channel_name, s_m, mean_mm (bpms: data/<date>/<case>/mean_orbit.csv; written by step0a)",
+  "correctors: LSA output folder of lsa_framework (index.csv + sets/; written by step0b), or a CSV name,k_rad",
+  "table     : timestamp table of the shots (bpms), names: its 'name' values that make the case (null = all rows)",
+  "lsa_shot  : which of those shots gives the corrector set: 'last' or 'first'",
+  "orbit_window_ms: optional [t0, t1] cycle time for step0a (default: first sample + 100 ms to the last sample)",
+  "qx, qy, xix, xiy: tunes and normalised chromaticity (dq = xi * q) matched in the model",
+  "cminus    : measured |C-| and its error, or null",
+  "2025: optics not recorded in the shot files; nominal working point of the momentum-acceptance MDs assumed"
+ ],
+ "bpms_data": "../../../data/bpms/data",
+ "t_inj_ms": 1015.0,
+ "baseline": "20260819_static_instability",
+ "cases": {
+  "20250616_chroma_scan": {
+   "table": "20250616/chroma_scan/timestamp_table.csv",
+   "label": "16 Jun 2025", "orbit": "20250616/chroma_scan/mean_orbit.csv", "correctors": "20250616/chroma_scan/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null,
+   "note": "chroma scan (xi 0.5 / 0.7 / 1.0); orbit not retrieved yet"},
+  "20250905_reference": {
+   "table": "20250905/reference/timestamp_table.csv",
+   "label": "5 Sep 2025", "orbit": "20250905/reference/mean_orbit.csv", "correctors": "20250905/reference/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null,
+   "note": "correctors changed twice during the day (3 sets): last one"},
+  "20250929_reference": {
+   "table": "20250929/reference/timestamp_table.csv",
+   "label": "29 Sep 2025", "orbit": "20250929/reference/mean_orbit.csv", "correctors": "20250929/reference/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null,
+   "note": "4 corrector sets during the day: last one"},
+  "20251010_no_corr": {
+   "table": "20251010/no_corr/timestamp_table.csv",
+   "label": "10 Oct 2025, no correction", "orbit": "20251010/no_corr/mean_orbit.csv", "correctors": "20251010/no_corr/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null},
+  "20251010_zero_corr": {
+   "table": "20251010/zero_corr/timestamp_table.csv",
+   "label": "10 Oct 2025, zero correction", "orbit": "20251010/zero_corr/mean_orbit.csv", "correctors": "20251010/zero_corr/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null},
+  "20251010_micado_corr": {
+   "table": "20251010/micado_corr/timestamp_table.csv",
+   "label": "10 Oct 2025, MICADO", "orbit": "20251010/micado_corr/mean_orbit.csv", "correctors": "20251010/micado_corr/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null},
+  "20251010_svd_corr": {
+   "table": "20251010/svd_corr/timestamp_table.csv",
+   "label": "10 Oct 2025, SVD", "orbit": "20251010/svd_corr/mean_orbit.csv", "correctors": "20251010/svd_corr/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null},
+  "20251010_reference": {
+   "table": "20251010/reference/timestamp_table.csv",
+   "label": "10 Oct 2025", "orbit": "20251010/reference/mean_orbit.csv", "correctors": "20251010/reference/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null},
+  "20251017_reference": {
+   "table": "20251017/reference/timestamp_table.csv",
+   "label": "17 Oct 2025", "orbit": "20251017/reference/mean_orbit.csv", "correctors": "20251017/reference/lsa",
+   "names": null, "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.5, "xiy": 0.5, "cminus": null},
+  "20260526_dpp_0": {
+   "table": "20260526/timestamp_table.csv",
+   "label": "26 May 2026", "orbit": "20260526/dpp_0/mean_orbit.csv", "correctors": "20260526/lsa",
+   "names": ["dpp_0"], "lsa_shot": "last", "qx": 20.13, "qy": 20.21, "xix": 0.45, "xiy": 0.40, "cminus": null},
+  "20260819_static_instability": {
+   "table": "20260819/timestamp_table.csv",
+   "label": "19 Aug 2026", "orbit": "20260819/static_instability/mean_orbit.csv", "correctors": "20260819/lsa",
+   "names": ["static_instability"], "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.55, "xiy": 0.55,
+   "cminus": [8.0e-3, 0.32e-3]},
+  "20260824_dpp_0": {
+   "table": "20260824/timestamp_table.csv",
+   "label": "24 Aug 2026", "orbit": "20260824/dpp_0/mean_orbit.csv", "correctors": "20260824/lsa",
+   "names": ["dpp_0"], "lsa_shot": "last", "qx": 20.13, "qy": 20.18, "xix": 0.55, "xiy": 0.60, "cminus": null}
+ }
+}
